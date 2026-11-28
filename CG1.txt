@@ -1,0 +1,1458 @@
+COMPUTER GRAPHICS – PROGRAM TITLES AND CODE ONLY
+The following sections contain only each program title and its code, extracted from the supplied PDFs.
+
+Practical 1 – Basic 2D Shapes, Alphabets, Symbols and Circle
+============================================================
+
+#include <GL/glut.h>
+#include <math.h>
+// Function to draw a circle using line loop
+void drawCircle(float cx, float cy, float r)
+{
+int i;
+float angle;
+glBegin(GL_LINE_LOOP);
+for(i = 0; i < 100; i++)
+{
+angle = 2 * 3.14159 * i / 100;
+glVertex2f(cx + r * cos(angle),
+cy + r * sin(angle));
+}
+glEnd();
+
+}
+// Display Function
+void myDisplay(void)
+{
+glClear(GL_COLOR_BUFFER_BIT);
+//
+====================================
+=====
+// 1. TRIANGLES
+//
+====================================
+=====
+glColor3f(1.0f, 0.0f, 0.0f);
+glBegin(GL_TRIANGLES);
+glVertex2i(80, 700);
+glVertex2i(180, 550);
+glVertex2i(280, 700);
+glEnd();
+
+//
+====================================
+=====
+// 2. DIFFERENT SHAPES
+//
+====================================
+=====
+// Rectangle
+glColor3f(0.0f, 1.0f, 0.0f);
+glBegin(GL_POLYGON);
+glVertex2i(350, 650);
+glVertex2i(500, 650);
+glVertex2i(500, 550);
+glVertex2i(350, 550);
+glEnd();
+// Square
+glColor3f(0.0f, 0.0f, 1.0f);
+glBegin(GL_POLYGON);
+glVertex2i(550, 650);
+glVertex2i(650, 650);
+glVertex2i(650, 550);
+
+glVertex2i(550, 550);
+glEnd();
+// Circle
+glColor3f(1.0f, 0.5f, 0.0f);
+drawCircle(750, 600, 60);
+//
+====================================
+=====
+// 3. ALPHABETS - A, B, C, D, E
+//
+====================================
+=====
+glColor3f(1.0f, 1.0f, 1.0f);
+// A
+glBegin(GL_LINE_STRIP);
+glVertex2i(80, 400);
+glVertex2i(110, 480);
+glVertex2i(140, 400);
+glEnd();
+
+glBegin(GL_LINES);
+glVertex2i(95, 440);
+glVertex2i(125, 440);
+glEnd();
+// B
+glBegin(GL_LINE_STRIP);
+glVertex2i(180, 400);
+glVertex2i(180, 480);
+glVertex2i(215, 480);
+glVertex2i(230, 465);
+glVertex2i(215, 440);
+glVertex2i(180, 440);
+glEnd();
+glBegin(GL_LINE_STRIP);
+glVertex2i(180, 440);
+glVertex2i(215, 440);
+glVertex2i(230, 425);
+glVertex2i(215, 400);
+glVertex2i(180, 400);
+
+glEnd();
+// C
+glBegin(GL_LINE_STRIP);
+glVertex2i(320, 480);
+glVertex2i(290, 480);
+glVertex2i(275, 465);
+glVertex2i(275, 415);
+glVertex2i(290, 400);
+glVertex2i(320, 400);
+glEnd();
+// D
+glBegin(GL_LINE_STRIP);
+glVertex2i(370, 400);
+glVertex2i(370, 480);
+glVertex2i(405, 480);
+glVertex2i(425, 460);
+glVertex2i(425, 420);
+glVertex2i(405, 400);
+glVertex2i(370, 400);
+glEnd();
+
+// E
+glBegin(GL_LINE_STRIP);
+glVertex2i(470, 480);
+glVertex2i(440, 480);
+glVertex2i(440, 400);
+glVertex2i(470, 400);
+glEnd();
+glBegin(GL_LINES);
+glVertex2i(440, 440);
+glVertex2i(465, 440);
+glVertex2i(440, 480);
+glVertex2i(475, 480);
+glVertex2i(440, 400);
+glVertex2i(475, 400);
+glEnd();
+//
+====================================
+=====
+// 4. BASIC SHAPES - HUT
+
+//
+====================================
+=====
+glColor3f(0.7f, 0.4f, 0.1f);
+// Hut body
+glBegin(GL_POLYGON);
+glVertex2i(550, 200);
+glVertex2i(750, 200);
+glVertex2i(750, 350);
+glVertex2i(550, 350);
+glEnd();
+// Hut roof - Triangle
+glColor3f(1.0f, 0.0f, 0.0f);
+glBegin(GL_TRIANGLES);
+glVertex2i(520, 350);
+glVertex2i(650, 480);
+glVertex2i(780, 350);
+glEnd();
+
+// Door
+glColor3f(0.0f, 0.0f, 0.0f);
+glBegin(GL_POLYGON);
+glVertex2i(625, 200);
+glVertex2i(675, 200);
+glVertex2i(675, 300);
+glVertex2i(625, 300);
+glEnd();
+// Left Window
+glColor3f(0.0f, 0.5f, 1.0f);
+glBegin(GL_POLYGON);
+glVertex2i(570, 270);
+glVertex2i(610, 270);
+glVertex2i(610, 315);
+glVertex2i(570, 315);
+glEnd();
+// Right Window
+glBegin(GL_POLYGON);
+
+glVertex2i(690, 270);
+glVertex2i(730, 270);
+glVertex2i(730, 315);
+glVertex2i(690, 315);
+glEnd();
+//
+====================================
+=====
+// 5. MEDICAL SYMBOL
+//
+====================================
+=====
+glColor3f(1.0f, 0.0f, 0.0f);
+// Vertical part
+glBegin(GL_POLYGON);
+glVertex2i(850, 350);
+glVertex2i(890, 350);
+glVertex2i(890, 450);
+glVertex2i(850, 450);
+glEnd();
+// Horizontal part
+
+glBegin(GL_POLYGON);
+glVertex2i(820, 380);
+glVertex2i(920, 380);
+glVertex2i(920, 420);
+glVertex2i(820, 420);
+glEnd();
+//
+====================================
+=====
+// 6. MATHEMATICAL SYMBOLS
+//
+====================================
+=====
+glColor3f(1.0f, 1.0f, 1.0f);
+// Plus +
+glBegin(GL_LINES);
+glVertex2i(100, 100);
+glVertex2i(160, 100);
+glVertex2i(130, 70);
+glVertex2i(130, 130);
+
+glEnd();
+// Minus -
+glBegin(GL_LINES);
+glVertex2i(200, 100);
+glVertex2i(260, 100);
+glEnd();
+// Equal =
+glBegin(GL_LINES);
+glVertex2i(300, 115);
+glVertex2i(360, 115);
+glVertex2i(300, 85);
+glVertex2i(360, 85);
+glEnd();
+// Divide /
+glBegin(GL_LINES);
+glVertex2i(420, 70);
+glVertex2i(480, 130);
+
+glEnd();
+//
+====================================
+=====
+// 7. CIRCLE USING LINE LOOP
+//
+====================================
+=====
+glColor3f(0.0f, 1.0f, 1.0f);
+drawCircle(650, 100, 60);
+glFlush();
+}
+int main(int argc, char **argv)
+{
+glutInit(&argc, argv);
+glutInitDisplayMode(GLUT_SINGLE |
+GLUT_RGB);
+
+glutInitWindowSize(1000, 750);
+glutInitWindowPosition(100, 50);
+glutCreateWindow("Computer Graphics
+Assignment 1");
+// Background color
+glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+// 2D coordinate system
+gluOrtho2D(0, 1000, 0, 750);
+glutDisplayFunc(myDisplay);
+glutMainLoop();
+return 0;
+}
+
+
+Assignment 2.1 – DDA Line Drawing Algorithm
+===========================================
+
+#include <GL/glut.h>
+#include <iostream>
+#include <cmath>
+using namespace std;
+float x1, y1, x2, y2;
+void display()
+{
+glClear(GL_COLOR_BUFFER_BIT);
+float dx = x2 - x1;
+float dy = y2 - y1;
+float step = max(abs(dx), abs(dy));
+float Xin = dx / step;
+float Yin = dy / step;
+float x = x1;
+float y = y1;
+glBegin(GL_POINTS);
+for (int k = 0; k <= step; k++)
+{
+glVertex2f(x, y);
+x += Xin;
+y += Yin;
+}
+
+glEnd();
+glFlush();
+}
+void myInit()
+{
+glClearColor(0.0, 0.0, 0.0, 1.0);
+glColor3f(1.0, 1.0, 1.0);
+glPointSize(2.0);
+glMatrixMode(GL_PROJECTION);
+glLoadIdentity();
+gluOrtho2D(0.0, 640.0, 0.0, 480.0);
+}
+int main(int argc, char** argv)
+{
+cout << "Value of x1: ";
+cin >> x1;
+cout << "Value of y1: ";
+cin >> y1;
+cout << "Value of x2: ";
+cin >> x2;
+cout << "Value of y2: ";
+cin >> y2;
+glutInit(&argc, argv);
+glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+glutInitWindowSize(640, 480);
+glutInitWindowPosition(100, 150);
+glutCreateWindow("DDA Line Drawing Algorithm");
+myInit();
+glutDisplayFunc(display);
+glutMainLoop();
+return 0;
+}
+
+
+Assignment 2.2 – Bresenham’s Line Drawing Algorithm
+===================================================
+
+#include <GL/glut.h>
+#include <iostream>
+#include <windows.h>
+using namespace std;
+int x1, y1, x2, y2;
+void myInit()
+{
+glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+glMatrixMode(GL_PROJECTION);
+glLoadIdentity();
+glOrtho(-250, 250, -250, 250, -1, 1);
+glColor3f(1.0f, 0.0f, 0.0f);
+glPointSize(3.0f);
+}
+void draw_pixel(int x, int y)
+{
+glBegin(GL_POINTS);
+glVertex2i(x, y);
+glEnd();
+glFlush();
+Sleep(1);
+}
+
+void draw_line(int x1, int y1, int x2, int y2)
+{
+int dx = abs(x2 - x1);
+int dy = abs(y2 - y1);
+int incx = (x2 >= x1) ? 1 : -1;
+int incy = (y2 >= y1) ? 1 : -1;
+int x = x1;
+int y = y1;
+int e;
+if (dx > dy)
+{
+e = 2 * dy - dx;
+for (int i = 0; i <= dx; i++)
+{
+draw_pixel(x, y);
+if (e >= 0)
+{
+y += incy;
+e -= 2 * dx;
+}
+x += incx;
+e += 2 * dy;
+}
+}
+else
+{
+e = 2 * dx - dy;
+for (int i = 0; i <= dy; i++)
+{
+draw_pixel(x, y);
+if (e >= 0)
+{
+
+x += incx;
+e -= 2 * dy;
+}
+y += incy;
+e += 2 * dx;
+}
+}
+}
+void myDisplay()
+{
+glClear(GL_COLOR_BUFFER_BIT);
+draw_line(x1, y1, x2, y2);
+glFlush();
+}
+int main(int argc, char** argv)
+{
+cout << "Enter (x1, y1, x2, y2): ";
+cin >> x1 >> y1 >> x2 >> y2;
+glutInit(&argc, argv);
+glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+glutInitWindowSize(800, 700);
+glutInitWindowPosition(0, 0);
+glutCreateWindow("Bresenham's Line Drawing");
+myInit();
+glutDisplayFunc(myDisplay);
+glutMainLoop();
+return 0;
+}
+
+
+Assignment 2.3 – Bresenham’s Circle Drawing Algorithm
+=====================================================
+
+#include <GL/glut.h>
+#include <iostream>
+using namespace std;
+int xc, yc, r;
+void plotPoints(int x, int y)
+{
+glVertex2i(xc + x, yc + y);
+glVertex2i(xc - x, yc + y);
+glVertex2i(xc + x, yc - y);
+glVertex2i(xc - x, yc - y);
+glVertex2i(xc + y, yc + x);
+glVertex2i(xc - y, yc + x);
+glVertex2i(xc + y, yc - x);
+glVertex2i(xc - y, yc - x);
+}
+void bresenham_circle()
+{
+glClear(GL_COLOR_BUFFER_BIT);
+glColor3f(1.0, 0.0, 1.0);
+glPointSize(2.0);
+int x = 0;
+int y = r;
+int p = 3 - 2 * r;
+glBegin(GL_POINTS);
+while (x <= y)
+{
+plotPoints(x, y);
+if (p < 0)
+
+{
+p = p + 4 * x + 6;
+}
+else
+{
+p = p + 4 * (x - y) + 10;
+y--;
+}
+x++;
+}
+glEnd();
+glFlush();
+}
+void myInit()
+{
+glClearColor(0.0, 0.0, 0.0, 1.0);
+glMatrixMode(GL_PROJECTION);
+glLoadIdentity();
+gluOrtho2D(-250, 250, -250, 250);
+}
+int main(int argc, char** argv)
+{
+cout << "Enter center coordinates (xc, yc): ";
+cin >> xc >> yc;
+cout << "Enter radius: ";
+cin >> r;
+glutInit(&argc, argv);
+glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+glutInitWindowSize(500, 500);
+glutInitWindowPosition(100, 100);
+glutCreateWindow("Bresenham Circle Drawing Algorithm");
+myInit();
+glutDisplayFunc(bresenham_circle);
+glutMainLoop();
+return 0;
+}
+
+
+Assignment 2.4 – Midpoint Circle Drawing Algorithm
+==================================================
+
+#include <iostream>
+#include <GL/glut.h>
+using namespace std;
+int xc, yc, r;
+void plotPoints(int x, int y)
+{
+glVertex2i(xc + x, yc + y);
+glVertex2i(xc - x, yc + y);
+glVertex2i(xc + x, yc - y);
+glVertex2i(xc - x, yc - y);
+glVertex2i(xc + y, yc + x);
+glVertex2i(xc - y, yc + x);
+glVertex2i(xc + y, yc - x);
+glVertex2i(xc - y, yc - x);
+}
+void midpoint_circle()
+{
+glClear(GL_COLOR_BUFFER_BIT);
+glColor3f(1.0, 1.0, 0.0);
+glPointSize(2.0);
+int x = 0;
+int y = r;
+int p = 1 - r;
+glBegin(GL_POINTS);
+while (x <= y)
+{
+plotPoints(x, y);
+if (p < 0)
+
+{
+p = p + 2 * x + 1;
+}
+else
+{
+y--;
+p = p + 2 * (x - y) + 1;
+}
+x++;
+}
+glEnd();
+glFlush();
+}
+int main(int argc, char** argv)
+{
+cout << "Enter center (xc, yc): ";
+cin >> xc >> yc;
+cout << "Enter radius: ";
+cin >> r;
+glutInit(&argc, argv);
+glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+glutInitWindowSize(500, 500);
+glutInitWindowPosition(100, 100);
+glutCreateWindow("Midpoint Circle Drawing Algorithm");
+glClearColor(0.0, 0.0, 0.0, 1.0);
+glMatrixMode(GL_PROJECTION);
+glLoadIdentity();
+gluOrtho2D(0, 500, 0, 500);
+glutDisplayFunc(midpoint_circle);
+glutMainLoop();
+return 0;
+
+
+Assignment 2.5 – DDA Circle Drawing Algorithm
+=============================================
+
+#include <iostream>
+#include <cmath>
+#include <GL/glut.h>
+using namespace std;
+int xc, yc, r;
+void DDA_CIRCLE()
+{
+glClear(GL_COLOR_BUFFER_BIT);
+glColor3f(0.5, 1.0, 0.5);
+glPointSize(2.0);
+float x = 0;
+float y = r;
+glBegin(GL_POINTS);
+while (x <= y)
+{
+glVertex2i(xc + x, yc + y);
+glVertex2i(xc - x, yc + y);
+glVertex2i(xc + x, yc - y);
+glVertex2i(xc - x, yc - y);
+glVertex2i(xc + y, yc + x);
+glVertex2i(xc - y, yc + x);
+glVertex2i(xc + y, yc - x);
+glVertex2i(xc - y, yc - x);
+float xinc = 1.0;
+float yinc = -x / y;
+x = x + xinc;
+y = y + yinc;
+if (y == 0)
+
+break;
+}
+glEnd();
+glFlush();
+}
+int main(int argc, char** argv)
+{
+cout << "Enter center (xc, yc): ";
+cin >> xc >> yc;
+cout << "Enter radius: ";
+cin >> r;
+glutInit(&argc, argv);
+glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+glutInitWindowSize(500, 500);
+glutInitWindowPosition(100, 100);
+glutCreateWindow("DDA Circle Drawing Algorithm");
+glClearColor(0.0, 0.0, 0.0, 1.0);
+glMatrixMode(GL_PROJECTION);
+glLoadIdentity();
+gluOrtho2D(0, 500, 0, 500);
+glutDisplayFunc(DDA_CIRCLE);
+glutMainLoop();
+return 0;
+}
+
+
+Assignment 3.1 – Boundary Fill (4-Connected)
+============================================
+
+#include <iostream>
+#include <GL/glut.h>
+using namespace
+std;
+float fill_color[3] = {0.0, 0.0, 1.0};
+float boundary_color[3] = {1.0, 1.0, 1.0};
+void myInit()
+
+{
+glClearColor(0.0, 0.0, 0.0, 1.0);
+glColor3f(1.0, 1.0, 1.0);
+glMatrixMode(GL_PROJECTION);
+glLoadIdentity();
+gluOrtho2D(0, 400, 0, 400);
+glMatrixMode(GL_MODELVIEW);
+glLoadIdentity();
+}
+void plotPixel(int x, int y, float fill_color[])
+{
+glColor3f(fill_color[0], fill_color[1], fill_color[2]);
+glBegin(GL_POINTS
+); glVertex2i(x, y);
+glEnd();
+glFlush();
+}
+void boundaryFill(int x, int y, float fill_color[],
+float boundary_color[])
+
+{
+float current[3];
+glReadPixels(x, y, 1, 1, GL_RGB, GL_FLOAT, current);
+if ((current[0] != boundary_color[0] ||
+current[1] != boundary_color[1] ||
+current[2] != boundary_color[2])
+&& (current[0] != fill_color[0] ||
+current[1] != fill_color[1] ||
+current[2] != fill_color[2]))
+{
+plotPixel(x, y, fill_color);
+boundaryFill(x + 1, y, fill_color,
+boundary_color); boundaryFill(x, y + 1,
+fill_color, boundary_color); boundaryFill(x - 1,
+y, fill_color, boundary_color); boundaryFill(x, y
+- 1, fill_color, boundary_color);
+}
+}
+void polygonShape()
+{
+
+glClear(GL_COLOR_BUFFER_B
+IT);
+glColor3f(1.0, 1.0, 1.0);
+glBegin(GL_LINE_LOOP);
+glVertex2i(120, 120);
+glVertex2i(220, 120);
+glVertex2i(220, 220);
+glVertex2i(120, 220);
+glEnd();
+glFlush();
+boundaryFill(125, 125, fill_color, boundary_color);
+}
+int main(int argc, char** argv)
+{
+glutInit(&argc, argv);
+glutInitWindowSize(400, 400);
+glutInitWindowPosition(400, 150);
+glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+
+glutCreateWindow("4 connected Boundary
+Fill");
+myInit();
+glutDisplayFunc(polygonShape);
+glutMainLoop();
+return 0;
+}
+
+
+Assignment 3.2 – Boundary Fill (8-Connected)
+============================================
+
+#include <GL/glut.h>
+#include <iostream>
+using namespace std;
+void myInit()
+{
+glClearColor(1, 1, 1, 1);
+glMatrixMode(GL_PROJECTION);
+
+glLoadIdentity();
+gluOrtho2D(0, 500, 0, 500);
+glMatrixMode(GL_MODELVIEW);
+glLoadIdentity();
+glDisable(GL_LINE_SMOOTH);
+glDisable(GL_POINT_SMOOTH);
+}
+void plotPixel(int x, int y, float* fill_color)
+{
+glColor3fv(fill_color);
+glBegin(GL_POINTS);
+glVertex2i(x, y);
+glEnd();
+glFlush();
+}
+void boundaryFill8(int x, int y, float* fill_color,
+float* boundary_color)
+{
+if (x < 0 || x >= 500 || y < 0 || y >= 500)
+return;
+
+unsigned char current[3];
+glReadPixels(x, y, 1, 1, GL_RGB,
+GL_UNSIGNED_BYTE, current);
+bool boundary =
+current[0] > 200 &&
+current[1] < 50 &&
+current[2] < 50;
+bool filled =
+current[0] < 50 &&
+current[1] > 200 &&
+current[2] < 50;
+if (!boundary && !filled)
+{
+plotPixel(x, y, fill_color);
+boundaryFill8(x + 1, y, fill_color, boundary_color);
+boundaryFill8(x, y + 1, fill_color, boundary_color);
+boundaryFill8(x - 1, y, fill_color, boundary_color);
+boundaryFill8(x, y - 1, fill_color, boundary_color);
+boundaryFill8(x + 1, y + 1, fill_color, boundary_color);
+boundaryFill8(x - 1, y + 1, fill_color, boundary_color);
+boundaryFill8(x + 1, y - 1, fill_color, boundary_color);
+
+boundaryFill8(x - 1, y - 1, fill_color, boundary_color);
+}
+}
+void polygonShape()
+{
+glClear(GL_COLOR_BUFFER_BIT);
+float boundary_color[3] = {1, 0, 0};
+float fill_color[3] = {0, 1, 0};
+glColor3fv(boundary_color);
+glLineWidth(1);
+glBegin(GL_LINE_LOOP);
+glVertex2i(150, 350);
+glVertex2i(230, 350);
+glVertex2i(230, 300);
+glVertex2i(300, 300);
+glVertex2i(300, 230);
+glVertex2i(220, 230);
+glVertex2i(220, 280);
+glVertex2i(150, 280);
+glEnd();
+
+glFlush();
+boundaryFill8(180, 320, fill_color, boundary_color);
+}
+int main(int argc, char** argv)
+{
+glutInit(&argc, argv);
+glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+glutInitWindowSize(500, 500);
+glutInitWindowPosition(400, 150);
+glutCreateWindow("Boundary Fill 8-connected");
+myInit();
+glutDisplayFunc(polygonShape);
+glutMainLoop();
+return 0;
+}
+
+
+Assignment 3.3 – Flood Fill (4-Connected)
+=========================================
+
+#include <GL/glut.h>
+#include <iostream>
+using namespace std;
+void myInit()
+{
+glMatrixMode(GL_PROJECTION);
+glLoadIdentity();
+gluOrtho2D(0, 500, 0, 500);
+glClearColor(1, 1, 1, 1);
+}
+
+void plotPixel(int x, int y, float* fill_color)
+{
+glColor3f(fill_color[0], fill_color[1], fill_color[2]);
+glBegin(GL_POINTS);
+glVertex2i(x, y);
+glEnd();
+glFlush();
+}
+void floodFill(int x, int y, float* fill_color, float* old_color)
+{
+float current[3];
+glReadPixels(x, y, 1, 1, GL_RGB, GL_FLOAT, current);
+if (current[0] == old_color[0] &&
+current[1] == old_color[1] &&
+current[2] == old_color[2])
+{
+plotPixel(x, y, fill_color);
+floodFill(x + 1, y, fill_color, old_color);
+floodFill(x, y + 1, fill_color, old_color);
+floodFill(x - 1, y, fill_color, old_color);
+floodFill(x, y - 1, fill_color, old_color);
+}
+}
+
+void polygonShape()
+{
+glClear(GL_COLOR_BUFFER_BIT);
+glColor3f(1, 0, 0);
+glBegin(GL_LINE_LOOP);
+glVertex2i(100, 100);
+glVertex2i(250, 100);
+glVertex2i(250, 300);
+glVertex2i(100, 300);
+glEnd();
+glFlush();
+float old_color[3] = {1, 1, 1};
+float fill_color[3] = {1, 0, 0};
+floodFill(102, 102, fill_color, old_color);
+}
+int main(int argc, char** argv)
+{
+glutInit(&argc, argv);
+glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+glutInitWindowSize(500, 500);
+glutInitWindowPosition(400, 150);
+
+glutCreateWindow("Flood Fill 4-Connected");
+myInit();
+glutDisplayFunc(polygonShape);
+glutMainLoop();
+return 0;
+}
+
+
+Assignment 3.4 – Flood Fill (8-Connected)
+=========================================
+
+#include <GL/glut.h>
+#include <iostream>
+using namespace std;
+void myInit()
+{
+glClearColor(1, 1, 1, 1);
+glMatrixMode(GL_PROJECTION);
+glLoadIdentity();
+gluOrtho2D(0, 500, 0, 500);
+glMatrixMode(GL_MODELVIEW);
+
+glLoadIdentity();
+glDisable(GL_LINE_SMOOTH);
+glDisable(GL_POINT_SMOOTH);
+}
+void plotPixel(int x, int y, float* fill_color)
+{
+glColor3fv(fill_color);
+glBegin(GL_POINTS);
+glVertex2i(x, y);
+glEnd();
+glFlush();
+}
+void floodFill8(int x, int y, float* fill_color,
+float* old_color)
+{
+if (x < 0 || x >= 500 || y < 0 || y >= 500)
+return;
+unsigned char current[3];
+glReadPixels(x, y, 1, 1, GL_RGB,
+GL_UNSIGNED_BYTE, current);
+bool oldPixel =
+
+current[0] > 200 &&
+current[1] > 200 &&
+current[2] > 200;
+if (oldPixel)
+{
+plotPixel(x, y, fill_color);
+floodFill8(x + 1, y, fill_color, old_color);
+floodFill8(x, y + 1, fill_color, old_color);
+floodFill8(x - 1, y, fill_color, old_color);
+floodFill8(x, y - 1, fill_color, old_color);
+floodFill8(x + 1, y + 1, fill_color, old_color);
+floodFill8(x - 1, y + 1, fill_color, old_color);
+floodFill8(x + 1, y - 1, fill_color, old_color);
+floodFill8(x - 1, y - 1, fill_color, old_color);
+}
+}
+void polygonShape()
+{
+glClear(GL_COLOR_BUFFER_BIT);
+float boundary_color[3] = {1, 0, 0};
+float old_color[3] = {1, 1, 1};
+float fill_color[3] = {1, 0, 0};
+
+glColor3fv(boundary_color);
+glLineWidth(1);
+glBegin(GL_LINE_LOOP);
+glVertex2i(150, 350);
+glVertex2i(230, 350);
+glVertex2i(230, 300);
+glVertex2i(300, 300);
+glVertex2i(300, 230);
+glVertex2i(220, 230);
+glVertex2i(220, 280);
+glVertex2i(150, 280);
+glEnd();
+glFlush();
+floodFill8(180, 320, fill_color, old_color);
+}
+int main(int argc, char** argv)
+{
+glutInit(&argc, argv);
+glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+glutInitWindowSize(500, 500);
+glutInitWindowPosition(400, 150);
+
+glutCreateWindow("8-Connected Flood Fill");
+myInit();
+glutDisplayFunc(polygonShape);
+glutMainLoop();
+return 0;
+}
+
+
+Assignment 3.5 – Scan Line Polygon Filling Algorithm
+====================================================
+
+#include <GL/glut.h>
+#include <iostream>
+#include <windows.h>
+using namespace std;
+int x[100], y[100];
+int n;
+void myInit()
+{
+glClearColor(1, 1, 1, 1);
+glMatrixMode(GL_PROJECTION);
+glLoadIdentity();
+gluOrtho2D(-250, 250, -250, 250);
+
+}
+void scanLine()
+{
+int ymin = y[0], ymax = y[0];
+for (int i = 1; i < n; i++)
+{
+if (y[i] < ymin)
+ymin = y[i];
+if (y[i] > ymax)
+ymax = y[i];
+}
+for (int scanY = ymax; scanY >= ymin; scanY--)
+{
+int xmin = 250, xmax = -250;
+int count = 0;
+for (int i = 0; i < n; i++)
+{
+int j = (i + 1) % n;
+if ((y[i] <= scanY && y[j] > scanY) ||
+(y[j] <= scanY && y[i] > scanY))
+{
+int xi = x[i] +
+
+(scanY - y[i]) * (x[j] - x[i]) /
+(y[j] - y[i]);
+if (xi < xmin)
+xmin = xi;
+if (xi > xmax)
+xmax = xi;
+count++;
+}
+}
+if (count >= 2)
+{
+glColor3f(0, 1, 0);
+glBegin(GL_LINES);
+glVertex2i(xmin, scanY);
+glVertex2i(xmax, scanY);
+glEnd();
+glFlush();
+Sleep(50);
+}
+}
+}
+void display()
+
+{
+glClear(GL_COLOR_BUFFER_BIT);
+glColor3f(0, 0, 1);
+glBegin(GL_LINE_LOOP);
+for (int i = 0; i < n; i++)
+glVertex2i(x[i], y[i]);
+glEnd();
+glFlush();
+scanLine();
+}
+int main(int argc, char **argv)
+{
+cout << "Enter number of vertices (3 to 100): ";
+cin >> n;
+if (n < 3 || n > 100)
+{
+cout << "Invalid number of vertices!" << endl;
+return 0;
+}
+cout << "Enter x and y coordinates of each vertex" << endl;
+cout << "Use coordinates between -240 and 240." << endl;
+
+for (int i = 0; i < n; i++)
+{
+cout << "Vertex " << i + 1 << " (x y): ";
+cin >> x[i] >> y[i];
+if (x[i] < -240 || x[i] > 240 ||
+y[i] < -240 || y[i] > 240)
+{
+cout << "Coordinates must be between -240 and 240." << endl;
+return 0;
+}
+}
+glutInit(&argc, argv);
+glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+glutInitWindowSize(600, 600);
+glutInitWindowPosition(100, 100);
+glutCreateWindow("Scan Line Polygon");
+myInit();
+glutDisplayFunc(display);
+glutMainLoop();
+return 0;
+}
+
+
+Assignment 4 – 3D Gradient Rotating Cube
+========================================
+
+#include <GL/glut.h>
+#include <stdlib.h>
+float theta[3] = {0, 0, 0};
+int axis = 2;
+void colorcube()
+{
+glBegin(GL_QUADS);
+// Front face
+glColor3f(0, 1, 1);
+glVertex3f(-1, -1, 1);
+glColor3f(1, 0, 1);
+glVertex3f(1, -1, 1);
+glColor3f(0, 0, 1);
+glVertex3f(1, 1, 1);
+glColor3f(1, 0.5, 0.8);
+glVertex3f(-1, 1, 1);
+// Back face
+glColor3f(1, 0, 0);
+glVertex3f(-1, -1, -1);
+
+glColor3f(1, 1, 0);
+glVertex3f(-1, 1, -1);
+glColor3f(0, 1, 0);
+glVertex3f(1, 1, -1);
+glColor3f(0, 0, 1);
+glVertex3f(1, -1, -1);
+// Left face
+glColor3f(0, 1, 1);
+glVertex3f(-1, -1, -1);
+glColor3f(0, 0, 1);
+glVertex3f(-1, -1, 1);
+glColor3f(1, 0, 1);
+glVertex3f(-1, 1, 1);
+glColor3f(0, 1, 0);
+glVertex3f(-1, 1, -1);
+// Right face
+glColor3f(1, 0, 0);
+glVertex3f(1, -1, -1);
+glColor3f(1, 1, 0);
+glVertex3f(1, 1, -1);
+
+glColor3f(0, 1, 1);
+glVertex3f(1, 1, 1);
+glColor3f(0, 0, 1);
+glVertex3f(1, -1, 1);
+// Top face
+glColor3f(0, 1, 1);
+glVertex3f(-1, 1, -1);
+glColor3f(1, 0, 1);
+glVertex3f(-1, 1, 1);
+glColor3f(1, 1, 0);
+glVertex3f(1, 1, 1);
+glColor3f(0, 1, 0);
+glVertex3f(1, 1, -1);
+// Bottom face
+glColor3f(1, 0, 1);
+glVertex3f(-1, -1, -1);
+glColor3f(0, 0, 1);
+glVertex3f(1, -1, -1);
+glColor3f(0, 1, 1);
+
+glVertex3f(1, -1, 1);
+glColor3f(1, 0, 0);
+glVertex3f(-1, -1, 1);
+glEnd();
+}
+void display()
+{
+glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+glLoadIdentity();
+glTranslatef(0, 0, -5);
+glRotatef(theta[0], 1, 0, 0);
+glRotatef(theta[1], 0, 1, 0);
+glRotatef(theta[2], 0, 0, 1);
+colorcube();
+glutSwapBuffers();
+}
+void spinCube()
+{
+theta[axis] += 0.5;
+
+if(theta[axis] >= 360)
+theta[axis] -= 360;
+glutPostRedisplay();
+}
+void mouse(int btn, int state, int x, int y)
+{
+if(btn == GLUT_LEFT_BUTTON && state ==
+GLUT_DOWN) axis = 0;
+if(btn == GLUT_MIDDLE_BUTTON && state ==
+GLUT_DOWN) axis = 1;
+if(btn == GLUT_RIGHT_BUTTON && state ==
+GLUT_DOWN) axis = 2;
+}
+void init()
+{
+glClearColor(0, 0, 0, 1);
+glEnable(GL_DEPTH_TEST);
+glShadeModel(GL_SMOOTH);
+glMatrixMode(GL_PROJECTION);
+
+glLoadIdentity();
+gluPerspective(45, 1, 1, 100);
+glMatrixMode(GL_MODELVIEW);
+}
+void timer(int value)
+{
+spinCube();
+glutTimerFunc(16, timer, 0);
+}
+int main(int argc, char** argv)
+{
+glutInit(&argc, argv);
+glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
+glutInitWindowSize(500, 500);
+glutInitWindowPosition(100, 100);
+glutCreateWindow("3D Gradient Rotating Cube");
+init();
+glutDisplayFunc(display);
+
+glutMouseFunc(mouse);
+glutTimerFunc(0, timer, 0);
+glutMainLoop();
+return 0;
+}
+
+
+Assignment 5 – Cohen-Sutherland Line Clipping
+=============================================
+
+#include <iostream>
+#include <GL/freeglut.h>
+#include <math.h>
+#include <stdio.h>
+using namespace std;
+float xmin = -100;
+float ymin = -100;
+float xmax = 100;
+float ymax = 100;
+typedef struct points {
+float x, y;
+int CODE[4];
+} PT;
+PT p1, p2, p3, p4;
+PT clippedP1, clippedP2;
+bool clipped = false;
+void init(void) {
+glClearColor(0.0, 0.0, 0.0, 1.0);
+glMatrixMode(GL_PROJECTION);
+glLoadIdentity();
+glPointSize(2.0);
+gluOrtho2D(-500, 1024, -500, 768);
+glMatrixMode(GL_MODELVIEW);
+glLoadIdentity();
+}
+// Assigns 4-bit region code (Top, Bottom, Right, Left)
+void setCode(PT &point) {
+point.CODE[0] = (point.y > ymax) ? 1 : 0;
+point.CODE[1] = (point.y < ymin) ? 1 : 0;
+point.CODE[2] = (point.x > xmax) ? 1 : 0;
+point.CODE[3] = (point.x < xmin) ? 1 : 0;
+}
+// Checks visibility
+int setVisible(PT p1, PT p2) {
+int flag = 1;
+
+for (int i = 0; i < 4; i++) {
+if (p1.CODE[i] != 0 || p2.CODE[i] != 0)
+flag = 0;
+}
+if (flag)
+return 0;
+for (int i = 0; i < 4; i++) {
+if (p1.CODE[i] == 1 && p2.CODE[i] == 1)
+return 1;
+}
+return 2;
+}
+// Calculates intersection point
+PT pointIntersection(PT p, PT p2) {
+PT temp = p;
+float dx = p2.x - p.x;
+float dy = p2.y - p.y;
+if (p.CODE[0] == 1) {
+temp.y = ymax;
+temp.x = p.x + dx * (ymax - p.y) / dy;
+}
+else if (p.CODE[1] == 1) {
+temp.y = ymin;
+temp.x = p.x + dx * (ymin - p.y) / dy;
+}
+else if (p.CODE[2] == 1) {
+temp.x = xmax;
+temp.y = p.y + dy * (xmax - p.x) / dx;
+}
+else if (p.CODE[3] == 1) {
+temp.x = xmin;
+temp.y = p.y + dy * (xmin - p.x) / dx;
+}
+
+return temp;
+}
+// Draws rectangular clipping window
+void drawWindow() {
+glColor3f(1.0, 1.0, 1.0);
+glBegin(GL_LINE_LOOP);
+glVertex2f(xmin, ymin);
+glVertex2f(xmin, ymax);
+glVertex2f(xmax, ymax);
+glVertex2f(xmax, ymin);
+glEnd();
+}
+// Cohen-Sutherland clipping algorithm
+void clipLine() {
+PT a = p1;
+PT b = p2;
+setCode(a);
+setCode(b);
+clipped = false;
+while (true) {
+int result = setVisible(a, b);
+// Completely visible
+if (result == 0) {
+clippedP1 = a;
+clippedP2 = b;
+clipped = true;
+break;
+}
+// Completely invisible
+if (result == 1) {
+clipped = false;
+break;
+
+}
+// Partially visible
+if (a.CODE[0] || a.CODE[1] ||
+a.CODE[2] || a.CODE[3]) {
+a = pointIntersection(a, b);
+setCode(a);
+}
+else {
+b = pointIntersection(b, a);
+setCode(b);
+}
+}
+}
+// Displays original and clipped lines
+void display() {
+glClear(GL_COLOR_BUFFER_BIT);
+glLoadIdentity();
+// Draw clipping window
+drawWindow();
+// Original line in GREEN
+glColor3f(0.0, 1.0, 0.0);
+glLineWidth(2.0);
+glBegin(GL_LINES);
+glVertex2f(p1.x, p1.y);
+glVertex2f(p2.x, p2.y);
+glEnd();
+// Clipped line in RED
+if (clipped) {
+glColor3f(1.0, 0.0, 0.0);
+glLineWidth(5.0);
+glBegin(GL_LINES);
+glVertex2f(clippedP1.x, clippedP1.y);
+glVertex2f(clippedP2.x, clippedP2.y);
+
+glEnd();
+}
+glFlush();
+}
+// Keyboard function
+void keyboard(unsigned char key, int x, int y) {
+if (key == 'c' || key == 'C') {
+clipLine();
+glutPostRedisplay();
+}
+}
+int main(int argc, char** argv) {
+cout << "Enter coordinates of P1 (x1 y1): ";
+cin >> p1.x >> p1.y;
+cout << "Enter coordinates of P2 (x2 y2): ";
+cin >> p2.x >> p2.y;
+// Perform clipping automatically
+clipLine();
+glutInit(&argc, argv);
+glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+glutInitWindowSize(800, 600);
+glutInitWindowPosition(100, 100);
+glutCreateWindow("Cohen-Sutherland Line Clipping");
+init();
+glutDisplayFunc(display);
+glutKeyboardFunc(keyboard);
+glutMainLoop();
+return 0;
+}
+
+
+Assignment 6 – Checkerboard Texture Mapping
+===========================================
+
+#include <GL/gl.h>
+#include <GL/glu.h>
+#include <GL/glut.h>
+#include <stdlib.h>
+#include <stdio.h>
+#define checkImageWidth 64
+#define checkImageHeight 64
+static GLubyte checkImage[64][64][4];
+static GLuint texName;
+void makeCheckImage()
+{
+int i, j, c;
+for(i = 0; i < 64; i++)
+{
+for(j = 0; j < 64; j++)
+{
+c = ((((i & 0x8) == 0) ^ ((j & 0x8) == 0))) * 255;
+checkImage[i][j][0] = c;
+checkImage[i][j][1] = c;
+checkImage[i][j][2] = c;
+checkImage[i][j][3] = 255;
+}
+
+}
+}
+void init()
+{
+glClearColor(0, 0, 0, 0);
+glShadeModel(GL_FLAT);
+glEnable(GL_DEPTH_TEST);
+makeCheckImage();
+glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+glGenTextures(1, &texName);
+glBindTexture(GL_TEXTURE_2D, texName);
+glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER,
+GL_NEAREST); glTexParameteri(GL_TEXTURE_2D,
+GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 64, 64, 0,
+GL_RGBA, GL_UNSIGNED_BYTE, checkImage);
+}
+void display()
+{
+
+glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+glEnable(GL_TEXTURE_2D);
+glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_DECAL);
+glBindTexture(GL_TEXTURE_2D, texName);
+glBegin(GL_QUADS);
+glTexCoord2f(0, 0);
+glVertex3f(-2, -1, 0);
+glTexCoord2f(0, 1);
+glVertex3f(-2, 1, 0);
+glTexCoord2f(1, 1);
+glVertex3f(0, 1, 0);
+glTexCoord2f(1, 0);
+glVertex3f(0, -1, 0);
+glTexCoord2f(0, 0);
+glVertex3f(1, -1, 0);
+glTexCoord2f(0, 1);
+glVertex3f(1, 1, 0);
+glTexCoord2f(1, 1);
+
+glVertex3f(2.41421, 1, -1.41421);
+glTexCoord2f(1, 0);
+glVertex3f(2.41421, -1, -1.41421);
+glEnd();
+glFlush();
+glDisable(GL_TEXTURE_2D);
+}
+void reshape(int w, int h)
+{
+glViewport(0, 0, w, h);
+glMatrixMode(GL_PROJECTION);
+glLoadIdentity();
+gluPerspective(60, (float)w / h, 1, 30);
+glMatrixMode(GL_MODELVIEW);
+glLoadIdentity();
+glTranslatef(0, 0, -3.6);
+}
+void keyboard(unsigned char key, int x, int y)
+
+{
+if(key == 27)
+exit(0);
+}
+int main(int argc, char** argv)
+{
+glutInit(&argc, argv);
+glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB | GLUT_DEPTH);
+glutInitWindowSize(250, 250);
+glutInitWindowPosition(100, 100);
+glutCreateWindow("Checkerboard");
+init();
+glutDisplayFunc(display);
+glutReshapeFunc(reshape);
+glutKeyboardFunc(keyboard);
+glutMainLoop();
+return 0;
+}
